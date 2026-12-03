@@ -22,14 +22,6 @@ Qwen3 Web 安全领域 LoRA 微调实验：Qwen3-4B 与 Qwen3-1.7B 使用同一�
 
 ## 15 题内容对照
 
-### 4B 基座 vs 4B 微调
-
-同一道 `test-01`（代码注入 + 供应链攻击），左侧基座、右侧微调：
-
-![4B 基座 vs 4B 微调](RTX4090/logs/compare_15_ui.png)
-
-### 三模型并排
-
 4B 基座 / 4B 微调 / 1.7B 微调，同一题、同一输入：
 
 ![三模型对照](RTX4090/logs/compare_15_3models_ui.png)
