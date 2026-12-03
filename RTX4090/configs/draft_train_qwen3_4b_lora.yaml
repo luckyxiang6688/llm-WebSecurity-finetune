@@ -1,0 +1,39 @@
+# 试车：Qwen3-4B + LoRA bf16（不量化），3 epochs，验证 LLaMA-Factory 链路并产出可用模型
+model_name_or_path: /root/models/Qwen3-4B
+trust_remote_code: true
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+lora_target: all
+
+dataset: web_security
+dataset_dir: /root/websec/data
+template: qwen3
+cutoff_len: 4096
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+group_by_length: true
+
+output_dir: /root/websec/saves/qwen3-4b-lora
+logging_steps: 10
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.0
+bf16: true
+gradient_checkpointing: true
+ddp_timeout: 180000000
+seed: 42

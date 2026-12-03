@@ -1,0 +1,17 @@
+{
+  "web_security": {
+    "file_name": "train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"}
+  },
+  "web_security_valid": {
+    "file_name": "valid.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"}
+  },
+  "web_security_test": {
+    "file_name": "test.jsonl",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations"}
+  }
+}

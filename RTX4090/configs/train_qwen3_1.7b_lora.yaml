@@ -1,0 +1,55 @@
+# Qwen3-1.7B 对照训练：LoRA bf16 + SwanLab 记录 train/eval
+model_name_or_path: /root/models/Qwen3-1.7B
+trust_remote_code: true
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+lora_target: all
+
+dataset: web_security
+dataset_dir: data
+template: qwen3
+enable_thinking: true   # 4B 也是 true；默认即 true，这里显式补齐
+cutoff_len: 4096
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+output_dir: saves/Qwen3-1.7B-Base/lora/run01
+logging_steps: 5
+include_num_input_tokens_seen: true   # 与 4B 的日志项对齐，仅影响日志
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 1   # batch 4 × 4096 时 logits/CE OOM；改 1×8，与 4B 对齐
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5
+optim: adamw_torch   # 4B 实际值；也是 HF 默认
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_steps: 0
+max_grad_norm: 1.0
+bf16: true
+disable_gradient_checkpointing: false   # 显式表示 GC 开启；4B 也是默认开启，两边对齐
+flash_attn: sdpa
+
+val_size: 0.1
+eval_strategy: steps
+eval_steps: 50
+per_device_eval_batch_size: 1   # 与 4B 对齐
+
+ddp_timeout: 180000000
+seed: 42
+
+# SwanLab：train loss / eval loss / lr 等实时曲线
+use_swanlab: true
+swanlab_project: qwen3-websec
+swanlab_mode: local          # 本地模式，不需要登录；要云端改成 cloud 并配置 API key
+swanlab_run_name: qwen3-1.7b-run01
+swanlab_logdir: /root/websec/swanlab

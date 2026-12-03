@@ -1,0 +1,23 @@
+# Large local models (18GB+) — delivered separately, never committed
+models/
+
+# Local Python environment
+mlx-env/
+
+# Training runs / optimizer states
+runs/
+adapters/
+
+# Cloud checkpoints and optimizer states
+**/checkpoint-*/
+**/global_step*/
+
+# Local-only discussion notes (not published)
+RTX4090/06-*.md
+
+# Local tooling state
+.omc/
+.claude/
+.DS_Store
+__pycache__/
+*.pyc
