@@ -10,4 +10,4 @@
 - 只包含 **LoRA adapter** 与训练指标，不包含基座模型；
 - 训练配置、曲线、15 题/三模型对照页统一在 `../configs/` 与 `../logs/`，本目录不重复打包；
 - 每个子目录内都有独立 `README.md`、`SHA256SUMS`；
-- 仓库为 private，本机无 git-lfs，adapter 以普通文件提交（单文件均低于 100MB）。
+- 仓库为 public，本机无 git-lfs，adapter 以普通文件提交（单文件均低于 100MB）。

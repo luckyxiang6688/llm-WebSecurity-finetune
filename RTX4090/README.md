@@ -2,7 +2,7 @@
 
 > 开始：2026-12-03
 > 目的：在 RTX 4090 24GB 云实例上用 PyTorch + LLaMA-Factory 做 Web 安全领域 LoRA/QLoRA，替代 Mac 上受容量和速度限制的 mlx-lm 训练。
-> 仓库：<https://github.com/luckyxiang6688/llm-WebSecurity-finetune>（private）。`06-讨论记录.md` 只留本地；基座/合并模型不入库。
+> 仓库：<https://github.com/luckyxiang6688/llm-WebSecurity-finetune>（public）。`06-讨论记录.md` 只留本地；基座/合并模型不入库。
 
 ## 实例
 

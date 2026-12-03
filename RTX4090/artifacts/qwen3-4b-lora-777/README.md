@@ -91,7 +91,7 @@ llamafactory-cli chat \
 
 ## Git
 
-- 仓库：<https://github.com/luckyxiang6688/llm-WebSecurity-finetune>（private）；
+- 仓库：<https://github.com/luckyxiang6688/llm-WebSecurity-finetune>（public）；
 - 本机没有 git-lfs，63MB 的 `adapter_model.safetensors` 按普通文件提交，低于 GitHub 100MB 单文件硬限；
 - 基座模型、`mlx-env/`、`runs/`、optimizer/checkpoint 不入库；
 - 配置、曲线、对照页统一放在 `../../configs/` 与 `../../logs/`，本目录不再重复。

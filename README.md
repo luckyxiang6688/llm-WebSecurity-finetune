@@ -2,7 +2,7 @@
 
 Qwen3 Web 安全领域 LoRA 微调实验：Qwen3-4B 与 Qwen3-1.7B 使用同一份数据、同一套配方做容量对照。
 
-> 私有仓库，只存放材料与 LoRA adapter；基座模型、合并模型、optimizer/checkpoint 不入库。
+> 公开仓库，只存放材料与 LoRA adapter；基座模型、合并模型、optimizer/checkpoint 不入库。
 
 ## 结果
 
