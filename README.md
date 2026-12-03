@@ -13,6 +13,27 @@ Qwen3 Web 安全领域 LoRA 微调实验：Qwen3-4B 与 Qwen3-1.7B 使用同一�
 
 结论：4B 明显更好，答案更贴训练数据、少臆造；1.7B 到 777 步仍在下降，偏欠拟合。裁判为 **DeepSeek-v4.1-flash-1007**（AI 评审，非人工专家）；15 题对照与三模型对照页在 [`RTX4090/logs/`](RTX4090/logs/)，详细判断见 [`11-模型对比结论.md`](RTX4090/11-模型对比结论.md)。
 
+## 训练曲线
+
+| Qwen3-4B（777 步） | Qwen3-1.7B（777 步） |
+|---|---|
+| ![Qwen3-4B train/eval loss](RTX4090/logs/training_4b_combined.png) | ![Qwen3-1.7B train/eval loss](RTX4090/logs/training_1.7b_combined.png) |
+| 最终 eval loss **0.9821** | 最终 eval loss **1.2305** |
+
+## 15 题内容对照
+
+### 4B 基座 vs 4B 微调
+
+同一道 `test-01`（代码注入 + 供应链攻击），左侧基座、右侧微调：
+
+![4B 基座 vs 4B 微调](RTX4090/logs/compare_15_ui.png)
+
+### 三模型并排
+
+4B 基座 / 4B 微调 / 1.7B 微调，同一题、同一输入：
+
+![三模型对照](RTX4090/logs/compare_15_3models_ui.png)
+
 ## 仓库结构
 
 ```text
